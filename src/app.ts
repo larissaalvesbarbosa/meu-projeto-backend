@@ -48,15 +48,15 @@ app.post("/player/attack", (req: Request, res:Response) =>{
 //é utilizada para enviar dados ou realizar ações que alteram o estado do servidor, como neste caso
 //onde o jogador realiza uma ação (como acionar um comportamento de ataque), que é o método attack() do jogador.
 //a função de callback recebe dois parâmetros: req (requisição) e res (resposta)
-app.post("/player/take-demage", (req: Request, res:Response) => {
+app.post("/player/take-damage", (req: Request, res:Response) => {
     //Extrai o valor do dano da requisição
     const { damage } = req.body;
     //Chama o método takeDamege() do jogador
-    const demageMassage = player1.takeDamage(damage);
+    const damageMassage = player1.takeDamage(damage);
     //Retorma uma resposta JSON com a maensagem do dano e o estado atual do jogador para o cliente que fez a requisição
     res.json({
         //Retorna a mensagem do dano recebido 
-        action: demageMassage,
+        action: damageMassage,
         //Retorna a saúde atual do jogador
         currentHealth: player1.health,
         //Retorna o nível atual do jogador 

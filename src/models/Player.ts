@@ -30,7 +30,7 @@ export class Player {
             return `${this.name} foi derrotado`;
         }
         
-            return `${this.name} recebeu ${amount} de dano e agora tem ${this.health} de saúde`;
+        return `${this.name} recebeu ${amount} de dano e agora tem ${this.health} de saúde`;
     }
 }
 
