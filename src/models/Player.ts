@@ -6,7 +6,7 @@ export class Player {
     public level: number; //o nivel do jogador (número)
 
     // Consultores (O consultor é um método especial que executados automaticamnete quando a classe é instaciada uma única vez)
-    constructor(name: string, health: number = 10, level = 1) {
+    constructor(name: string, health: number = 100, level = 1) {
         // A palavra "this" faz referencia a própria classe, ou seja: "Pegue o atibuto 'name' da classe Player e atribua o valor do parametro 'name' a ele"
         this.name = name;
         this.health = health;
@@ -31,6 +31,20 @@ export class Player {
         }
         
         return `${this.name} recebeu ${amount} de dano e agora tem ${this.health} de saúde`;
+    }
+
+    public takeHealth( amount: number): string {
+        const health = this.health * 10;
+        this.health += amount; //Aumenta a saúde do jogador pelo valor do paranetro
+        if (this.health > 100) {
+            this.health = 100; //Garante que a saúde não ultrapasse 100
+        }
+        return `${this.name} recebeu ${amount} de cura e agora tem ${this.health} de vida`;
+    }
+
+    public upLevel(amount: number): string {
+        this.level += amount; //Aumenta o nível do jogador pelo valor do parâmetro.
+        return `${this.name} subiu para o nível ${this.level}`;
     }
 }
 
